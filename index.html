@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="global-wave"></div>
+
+    <main class="glass-container">
+        <header>
+            <h1 id="greeting">Coucou toi ❤️</h1>
+            <p id="current-date"></p>
+        </header>
+
+        <section class="card">
+            <h2>💊 Rappel Pilule</h2>
+            <div class="pill-box">
+                <p id="pill-status">Pas encore prise</p>
+                <button onclick="takePill()" id="pill-btn">Je l'ai prise !</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>📅 Mon Cycle</h2>
+            <div class="last-period-trigger" onclick="openCalendar()">
+                <span id="last-period-display">Choisir une date...</span>
+                <span class="edit-icon">✎</span>
+            </div>
+
+            <div class="prediction-box">
+                <p>Prochaines règles estimées :</p>
+                <span id="next-period-date">...</span>
+            </div>
+        </section>
+    </main>
+
+    <div id="calendar-modal" class="modal-overlay">
+        <div class="calendar-window">
+            <header class="calendar-header">
+                <button onclick="changeMonth(-1)">‹</button>
+                <h3 id="calendar-month-year">Avril 2026</h3>
+                <button onclick="changeMonth(1)">›</button>
+            </header>
+            <div class="calendar-grid-header">
+                <div>Lu</div><div>Ma</div><div>Me</div><div>Je</div><div>Ve</div><div>Sa</div><div>Di</div>
+            </div>
+            <div id="calendar-days" class="calendar-grid"></div>
+            <button class="close-btn" onclick="closeCalendar()">Confirmer</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

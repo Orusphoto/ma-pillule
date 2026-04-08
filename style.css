@@ -1,0 +1,279 @@
+/* --- CONFIGURATION GLOBALE & POLICES --- */
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --apple-blue: #0071e3;
+    --apple-pink: #ff375f;
+    --apple-glow: radial-gradient(circle, 
+        rgba(155, 81, 224, 0.8) 0%,   /* Violet Intense */
+        rgba(66, 133, 244, 0.6) 20%,  /* Bleu Vif */
+        rgba(233, 30, 99, 0.5) 40%,   /* Rose Éclatant */
+        rgba(251, 188, 5, 0.2) 60%,  /* Jaune Doux */
+        transparent 80%);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1d1d1f;
+    overflow: hidden;
+}
+
+/* --- 🌟 L'ONDE ET L'EFFET BOMBÉ (APPLE INTELLIGENCE) 🌟 --- */
+
+#global-wave {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 2000;
+}
+
+#global-wave.active::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 250vmax; height: 250vmax;
+    margin-top: -125vmax; margin-left: -125vmax;
+    background: radial-gradient(circle, 
+        rgba(155, 81, 224, 0.6) 0%, 
+        rgba(66, 133, 244, 0.4) 25%, 
+        rgba(233, 30, 99, 0.3) 50%, 
+        transparent 70%);
+    border-radius: 50%;
+    /* On ajoute un flou de mouvement */
+    filter: blur(40px);
+    animation: wavePulse 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+
+/* L'animation de l'onde de couleur */
+@keyframes wavePulse {
+    0% { transform: scale(0); opacity: 0; }
+    15% { opacity: 0.7; }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+/* --- L'EFFET DE DISTORSION SUR LE CONTAINER --- */
+
+.glass-container {
+    width: 320px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(1);
+    -webkit-backdrop-filter: blur(20px) saturate(1);
+    border-radius: 28px;
+    border: 1px solid var(--glass-border);
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    
+    /* Transition fluide pour l'effet de gonflement */
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                backdrop-filter 0.6s ease,
+                box-shadow 0.6s ease;
+}
+
+/* QUAND L'ONDE EST ACTIVE : On fait "bomber" le site */
+#global-wave.active ~ .glass-container {
+    /* Effet loupe : scale(1.06) + translation légère */
+    transform: scale(1.06); 
+    /* Effet visuel : Augmente la clarté et la saturation (Apple Intelligence look) */
+    backdrop-filter: blur(30px) saturate(2.5) brightness(1.1);
+    -webkit-backdrop-filter: blur(30px) saturate(2.5) brightness(1.1);
+    /* Ombre portée plus diffuse pour accentuer le relief */
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15), 0 0 20px rgba(155, 81, 224, 0.2);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.2);
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 0.9rem; color: #86868b; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+button {
+    background: var(--apple-blue);
+    color: white; border: none; padding: 10px;
+    border-radius: 12px; width: 100%; font-weight: 600; cursor: pointer;
+    transition: all 0.2s ease;
+}
+button:active { transform: scale(0.97); }
+
+.prediction-box { margin-top: 10px; color: var(--apple-pink); font-weight: bold; }
+
+/* Animation du texte de prédiction */
+.animate-reveal { animation: appleReveal 0.6s ease forwards; }
+@keyframes appleReveal {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 📅 REDESIGN DU CALENDRIER RAFFINÉ 📅 --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.1);
+    display: none; justify-content: center; align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(0px);
+    transition: backdrop-filter 0.4s ease;
+}
+
+.modal-overlay.open { display: flex; backdrop-filter: blur(15px); }
+
+.calendar-window {
+    width: 290px;
+    background: rgba(255, 255, 255, 0.7); /* Plus transparent */
+    backdrop-filter: blur(40px); /* Flou ultra intense */
+    border-radius: 28px;
+    padding: 20px 15px;
+    text-align: center;
+    border: 0.5px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    
+    transform: scale(0.8) translateY(20px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.15, 0.85, 0.35, 1);
+}
+
+.modal-overlay.open .calendar-window { transform: scale(1) translateY(0); opacity: 1; }
+
+/* Header du calendrier */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 0 10px;
+}
+.calendar-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.calendar-header button {
+    background: none;
+    color: var(--apple-blue);
+    font-size: 1.4rem;
+    width: auto; padding: 0;
+}
+
+/* Grille du calendrier */
+.calendar-grid-header, .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    font-size: 0.85rem;
+    color: #333;
+}
+
+.calendar-grid-header {
+    font-size: 0.75rem;
+    color: #aeaeb2;
+    padding-bottom: 10px;
+    font-weight: 600;
+}
+
+.day-cell {
+    aspect-ratio: 1/1; /* Cellules carrées */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+/* Jour SELECTIONNÉ : Cercle plein bleu */
+.day-cell.selected {
+    background: var(--apple-blue) !important;
+    color: white !important;
+    font-weight: 700;
+}
+
+/* Jour d'AUJOURD'HUI : Point bleu élégant en dessous */
+.day-cell.today {
+    color: var(--apple-blue);
+    font-weight: 700;
+    position: relative;
+}
+.day-cell.today::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 4px; height: 4px;
+    background: var(--apple-blue);
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+.day-cell.other-month { color: #d1d1d6; } /* Faint grey */
+
+/* Bouton Confirmer compact */
+.close-btn {
+    margin-top: 15px;
+    background: rgba(0, 0, 0, 0.05);
+    color: #1d1d1f;
+    padding: 8px;
+    border-radius: 10px;
+}
+/* --- COURBE DE BÉZIER SIGNATURE APPLE --- */
+:root {
+    /* Une courbe qui commence vite et finit avec une douceur extrême */
+    --apple-curve: cubic-bezier(0.23, 1, 0.32, 1);
+    --apple-pink: #ff375f;
+    --apple-blue: #0071e3;
+}
+
+/* Fluidité accrue pour le container principal */
+.glass-container {
+    /* ... tes autres styles ... */
+    transition: transform 0.8s var(--apple-curve), 
+                backdrop-filter 0.8s var(--apple-curve),
+                box-shadow 0.8s var(--apple-curve);
+}
+
+/* --- ANIMATIONS DE CHANGEMENT DE MOIS --- */
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(10px); filter: blur(5px); }
+    to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-10px); filter: blur(5px); }
+    to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+
+/* La classe qu'on appliquera via JS */
+.calendar-grid.animate-right {
+    animation: slideInRight 0.4s var(--apple-curve) forwards;
+}
+
+.calendar-grid.animate-left {
+    animation: slideInLeft 0.4s var(--apple-curve) forwards;
+}
+
+/* Amélioration de la cellule du jour pour plus de douceur */
+.day-cell {
+    /* ... tes autres styles ... */
+    transition: background 0.3s var(--apple-curve), color 0.3s var(--apple-curve), transform 0.2s ease;
+}
+
+.day-cell:active {
+    transform: scale(0.9);
+}
